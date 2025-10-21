@@ -67,9 +67,9 @@ export function ContactSection() {
                 <div>
                   <h4 className="font-bold mb-2">Our Location</h4>
                   <p className="text-muted-foreground">
-                    Sector 48, Sohna Road<br />
-                    Gurugram, Haryana<br />
-                    India - 122018
+                    200 Mtrs, Inside Dibdiba Gate,
+                    Rudrapur - Bilaspur Road<br />
+                    India - 244923
                   </p>
                 </div>
               </div>
@@ -82,7 +82,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <h4 className="font-bold mb-2">Phone</h4>
-                  <p className="text-muted-foreground">+91 (124) 456-7890<br />+91 (124) 456-7891</p>
+                  <p className="text-muted-foreground">+(91) 706-003-7789<br />+(91) 706-004-7789</p>
                 </div>
               </div>
             </Card>
@@ -95,8 +95,8 @@ export function ContactSection() {
                 <div>
                   <h4 className="font-bold mb-2">Email</h4>
                   <p className="text-muted-foreground">
-                    info@gdgoenka.edu<br />
-                    admissions@gdgoenka.edu
+                    contact@gdgoenkarudrapur.com<br />
+                    Marketing@gdgoenkarudrapur.com
                   </p>
                 </div>
               </div>

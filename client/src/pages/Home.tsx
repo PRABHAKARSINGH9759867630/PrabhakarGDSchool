@@ -1,8 +1,10 @@
-import { Header } from "@/components/Header";
-import { HeroSlider } from "@/components/HeroSlider";
+import { Hero3D } from "@/components/Hero3D";
 import { ScrollingNotices } from "@/components/ScrollingNotices";
 import { PrincipalMessage } from "@/components/PrincipalMessage";
-import { WelcomeSection } from "@/components/WelcomeSection";
+import { AboutSchool } from "@/components/AboutSchool";
+import { Academics } from "@/components/Academics";
+import { ActivitiesEvents } from "@/components/ActivitiesEvents";
+import { Achievements } from "@/components/Achievements";
 import { KeyFeatures } from "@/components/KeyFeatures";
 import { StudentSpotlight } from "@/components/StudentSpotlight";
 import { NewsSection } from "@/components/NewsSection";
@@ -15,19 +17,20 @@ import { GalleryPreview } from "@/components/GalleryPreview";
 import { Testimonials } from "@/components/Testimonials";
 import { QuickActions } from "@/components/QuickActions";
 import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
 import { SearchModal } from "@/components/SearchModal";
 import { AccessibilityWidget } from "@/components/AccessibilityWidget";
+import { AIChatAssistant } from "@/components/AIChatAssistant";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import { useState } from "react";
 
-import heroImage from "@assets/generated_images/School_campus_hero_image_574848a6.png";
-import principalPhoto from "@assets/generated_images/Principal_professional_portrait_d7e8b372.png";
-import studentPhoto from "@assets/generated_images/Student_achievement_spotlight_23313d01.png";
-import labImage from "@assets/generated_images/Science_lab_campus_tour_9f1f27cd.png";
-import sportsImage from "@assets/generated_images/Sports_facilities_image_2ec22754.png";
-import parentPhoto from "@assets/generated_images/Parent_testimonial_portrait_7c79c4ef.png";
+
+import heroImage from "../assets/school_images/campus_aerial.png";
+import principalPhoto from "../assets/generated_images/Principal_professional_portrait_d7e8b372.png";
+import studentPhoto from "../assets/generated_images/Student_achievement_spotlight_23313d01.png";
+import labImage from "../assets/generated_images/Science_lab_campus_tour_9f1f27cd.png";
+import sportsImage from "../assets/generated_images/Sports_facilities_image_2ec22754.jpg";
+import parentPhoto from "../assets/generated_images/Parent_testimonial_portrait_7c79c4ef.png";
 
 export default function Home() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -35,19 +38,19 @@ export default function Home() {
   const heroSlides = [
     {
       id: 1,
+      tagline: "Empowering Young Minds with Knowledge and Values",
+      subtitle: "Discover a world of learning in motion at GD Goenka Public School",
       image: heroImage,
-      tagline: "Welcome to GD Goenka Public School",
-      subtitle: "Where Learning Meets Innovation and Every Student Achieves Their Full Potential",
-      cta1Text: "Apply Now",
-      cta2Text: "Virtual Tour",
+      cta1Text: "Explore Admissions",
+      cta2Text: "Virtual Campus Tour",
     },
     {
       id: 2,
+      tagline: "The World of Learning in Motion",
+      subtitle: "Building tomorrow's leaders with excellence in education since 1994",
       image: heroImage,
-      tagline: "Shaping Future Leaders",
-      subtitle: "Empowering Students Through Quality Education and Character Development",
-      cta1Text: "Learn More",
-      cta2Text: "Schedule Visit",
+      cta1Text: "Start Your Journey",
+      cta2Text: "Learn More",
     },
   ];
 
@@ -82,6 +85,12 @@ export default function Home() {
       icon: "faculty" as const,
       title: "Expert Faculty",
       description: "Highly qualified and passionate educators dedicated to student success.",
+    },
+    {
+      id: 5,
+      icon: "activities" as const,
+      title: "Co-curricular Activities",
+      description: "Diverse programs in arts, music, drama, and clubs to nurture talents.",
     },
     {
       id: 5,
@@ -193,12 +202,12 @@ export default function Home() {
   ];
 
   const affiliations = [
-    { id: 1, name: "CBSE", logo: "" },
-    { id: 2, name: "IB", logo: "" },
-    { id: 3, name: "British Council", logo: "" },
-    { id: 4, name: "NABET", logo: "" },
-    { id: 5, name: "ISO 9001", logo: "" },
-    { id: 6, name: "UNESCO", logo: "" },
+    { id: 1, name: "CBSE", logo: "https://upload.wikimedia.org/wikipedia/en/9/95/CBSE_new_logo.svg" },
+    { id: 2, name: "Rotary Club", logo: "https://upload.wikimedia.org/wikipedia/en/9/95/CBSE_new_logo.svg" },
+    { id: 3, name: "Astropathshala ", logo: "https://upload.wikimedia.org/wikipedia/en/9/95/CBSE_new_logo.svg" },
+    { id: 4, name: "NCERT", logo: "https://upload.wikimedia.org/wikipedia/en/9/95/CBSE_new_logo.svg" },
+    { id: 5, name: "ISO 9001", logo: "https://upload.wikimedia.org/wikipedia/en/9/95/CBSE_new_logo.svg" },
+    { id: 6, name: "UNESCO", logo: "https://upload.wikimedia.org/wikipedia/en/9/95/CBSE_new_logo.svg" },
   ];
 
   const galleryItems = [
@@ -260,8 +269,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      <Header />
-      
       <Button
         size="icon"
         className="fixed top-20 right-6 z-40 shadow-lg"
@@ -271,19 +278,20 @@ export default function Home() {
         <Search className="w-5 h-5" />
       </Button>
 
-      <HeroSlider slides={heroSlides} />
+      <Hero3D slides={heroSlides} />
       <ScrollingNotices notices={notices} />
+      <AIChatAssistant />
       <PrincipalMessage
         name="Dr. Anjali Sharma"
         title="Principal, GD Goenka Public School"
         photo={principalPhoto}
-        message="Welcome to GD Goenka Public School, where we believe every child has the potential to achieve greatness. Our commitment to academic excellence, combined with holistic development, ensures that our students from Pre-Primary to Grade 12 are well-prepared for the challenges of tomorrow. Together, we create a nurturing environment where curiosity thrives and dreams take flight."
+        message="The function of education is to teach one to think intensively and critically. Intelligence plus character – that is the goal of true education. At GD Goenka School, Rudrapur, we believe education is a shared commitment among dedicated teachers, motivated students, and supportive parents. Our aim is not only academic excellence but also the development of moral values, critical thinking, and lifelong learning."
         fullMessageLink="/principal-message"
       />
-      <WelcomeSection
-        title="Building Tomorrow's Leaders Today"
-        description="At GD Goenka Public School, we are dedicated to providing world-class education from Pre-Primary to Grade 12 that nurtures young minds, fosters creativity, and builds character. Our state-of-the-art facilities, experienced faculty, and innovative curriculum create the perfect environment for students to excel academically and personally."
-      />
+      <AboutSchool />
+      <Academics />
+      <ActivitiesEvents />
+      <Achievements />
       <KeyFeatures features={features} />
       <StudentSpotlight spotlights={spotlights} />
       <NewsSection articles={newsArticles} />
@@ -296,7 +304,6 @@ export default function Home() {
       <Testimonials testimonials={testimonials} />
       <QuickActions actions={quickActions} />
       <ContactSection />
-      <Footer />
       
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
       <AccessibilityWidget />

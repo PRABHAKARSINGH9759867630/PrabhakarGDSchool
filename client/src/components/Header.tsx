@@ -1,4 +1,4 @@
-import { Moon, Sun, Menu, X, Languages } from "lucide-react";
+import { Moon, Sun, Menu, X, Languages, Home, Info, BookOpen, Calendar, Images, Phone as PhoneIcon, Grid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "./ThemeProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -34,8 +34,9 @@ export function Header() {
       <div className="bg-primary text-primary-foreground py-2">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 text-sm">
           <div className="flex items-center gap-4">
-            <span>📧 info@gdgoenka.edu</span>
-            <span>📞 +91 (11) 2345-6789</span>
+            <span>📧 Contact@gdgoenkarudrapur.com</span>
+            <span>+7060037789<br /></span>
+            <span>7060047789</span>
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -58,7 +59,7 @@ export function Header() {
               variant="ghost"
               size="sm"
               className="text-primary-foreground hover:bg-primary-foreground/10"
-              data-testid="link-erp-login"
+              data-testid="https://gdgr.udtweb.com/"
             >
               {t("header.erp")}
             </Button>
@@ -66,7 +67,7 @@ export function Header() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b">
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b" id="app-header">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <Link href="/" className="flex items-center gap-3" data-testid="link-home">
@@ -137,26 +138,71 @@ export function Header() {
             </div>
           </div>
         </div>
-
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t bg-background">
-            <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-2">
-              {navItems.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  <Button
-                    variant="ghost"
-                    className={`w-full justify-start ${location === item.href ? "text-primary" : ""}`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    data-testid={`nav-mobile-${item.label.toLowerCase().replace(" ", "-")}`}
-                  >
-                    {item.label}
-                  </Button>
-                </Link>
-              ))}
-            </nav>
+          <div className="lg:hidden fixed inset-0 z-50 bg-background/95 backdrop-blur-sm">
+            <div className="max-w-7xl mx-auto h-full flex flex-col">
+              <div className="flex items-center justify-between px-4 h-16 border-b">
+                <span className="font-semibold">Menu</span>
+                <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <nav className="flex-1 overflow-y-auto px-4 py-6 grid grid-cols-1 gap-3">
+                {navItems.map((item) => (
+                  <Link key={item.href} href={item.href}>
+                    <Button
+                      variant={location === item.href ? "default" : "outline"}
+                      className="w-full justify-start h-14 text-base"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      data-testid={`nav-mobile-${item.label.toLowerCase().replace(" ", "-")}`}
+                    >
+                      {item.label}
+                    </Button>
+                  </Link>
+                ))}
+              </nav>
+            </div>
           </div>
         )}
       </header>
+
+      {/* Bottom Tab Bar - Mobile Only */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t bg-background/95 backdrop-blur-sm" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <div className="max-w-7xl mx-auto px-2 py-1">
+          <div className="grid grid-cols-5 gap-1">
+            <Link href="/">
+              <Button variant="ghost" className={`w-full flex flex-col items-center py-2 ${location === "/" ? "text-primary" : ""}`}>
+                <Home className="w-5 h-5" />
+                <span className="text-[10px]">Home</span>
+              </Button>
+            </Link>
+            <Link href="/about">
+              <Button variant="ghost" className={`w-full flex flex-col items-center py-2 ${location === "/about" ? "text-primary" : ""}`}>
+                <Info className="w-5 h-5" />
+                <span className="text-[10px]">About</span>
+              </Button>
+            </Link>
+            <Link href="/academics">
+              <Button variant="ghost" className={`w-full flex flex-col items-center py-2 ${location === "/academics" ? "text-primary" : ""}`}>
+                <BookOpen className="w-5 h-5" />
+                <span className="text-[10px]">Academics</span>
+              </Button>
+            </Link>
+            <Link href="/events">
+              <Button variant="ghost" className={`w-full flex flex-col items-center py-2 ${location === "/events" ? "text-primary" : ""}`}>
+                <Calendar className="w-5 h-5" />
+                <span className="text-[10px]">Events</span>
+              </Button>
+            </Link>
+            <Link href="/contact">
+              <Button variant="ghost" className={`w-full flex flex-col items-center py-2 ${location === "/contact" ? "text-primary" : ""}`}>
+                <PhoneIcon className="w-5 h-5" />
+                <span className="text-[10px]">Contact</span>
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
